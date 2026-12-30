@@ -18,3 +18,7 @@ docker build --platform linux/amd64 \
 验证按用户要求保持精简：一次 Linux/amd64 构建，运行 PR 现有 `key_exchange` 和 `compat` 测试（不运行需要额外旧版服务端的 ignored 比较项），随后继续实际官方客户端远控与密码同步。之前独立补丁的 17 项结果不作为本 PR 证据。结果见[握手兼容记录](../../docs/rendezvous-compatibility.md)。
 
 切换仅重建 hbbs。原 hbbr、账号 API、数据库、代理和客户端 Key 均保留；回退使用原镜像及原 Compose 配置和原数据卷，不删除密钥或重建身份。
+
+## 可选的双端 IP 选路
+
+见 [中继选择补丁与隔离测试](geo/README.md)。不加载该补丁时保留原构建行为。

@@ -1,0 +1,14 @@
+# Additional overlay after the original PR #734 compose.override.yml.
+services:
+  hbbs:
+    image: rustdesk-hbbs-pr734:geo-20261230
+    command: ["-p", "31116", "-k", "_", "-r", "relay.example.org:32117"]
+    environment:
+      CN_RELAY: "desk.example.org:31117"
+    volumes:
+      - type: bind
+        source: ./geo/cn.txt
+        target: /etc/rustdesk/cn.txt
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,28 @@
+--- a/src/rendezvous_server.rs
++++ b/src/rendezvous_server.rs
+@@ -1,3 +1,5 @@
++#[path = "geo.rs"]
++mod geo;
+ use crate::common::*;
+ use crate::key_exchange;
+ use crate::peer::*;
+@@ -163,6 +165,7 @@
+         let nat_port = port - 1;
+         let ws_port = port + 2;
+         let pm = PeerMap::new().await?;
++        geo::init().await;
+         log::info!("serial={}", serial);
+         let rendezvous_servers = get_servers(&get_arg("rendezvous-servers"), "rendezvous-servers");
+         let mut socket = create_udp_listener(bind_addr, port, rmem).await?;
+@@ -1356,7 +1359,10 @@
+         self.relay_servers = self.relay_servers0.clone();
+     }
+ 
+-    fn get_relay_server(&self, _pa: IpAddr, _pb: IpAddr) -> String {
++    fn get_relay_server(&self, pa: IpAddr, pb: IpAddr) -> String {
++        if let Some(relay) = geo::select(pa, pb) {
++            return relay;
++        }
+         if self.relay_servers.is_empty() {
+             return "".to_owned();
+         } else if self.relay_servers.len() == 1 {
